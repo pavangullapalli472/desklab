@@ -13,6 +13,10 @@ Each scenario gives you a realistic ticket. You investigate, fill in the record,
 - Asset list and short help articles
 - Free practice: create your own records from any list
 
+## CSA study kit
+
+The `csa` folder holds a study kit for the ServiceNow Certified System Administrator exam: 14 hands-on labs to do in a free developer instance, and a 36-question practice quiz with explanations. Open `csa/index.html`, or visit `/csa/` on the published site.
+
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install or build.

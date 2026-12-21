@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSA study kit</title>
+<meta name="claude:search" content="A study kit for the ServiceNow Certified System Administrator exam. It has hands-on labs to do in a personal developer instance, with steps to tick off and checks, plus a multiple-choice practice quiz with explanations and a score by topic. Dark layout with a green accent. Also called a CSA lab workbook or admin exam prep.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1418;--panel:#172027;--raise:#212c35;--line:#33424e;--ink:#eef3f5;--dim:#a8b6bf;--go:#6ab04c;--goink:#0c1608;--bad:#ff8a80;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:24px}h3{font-size:19px}
+p{margin:0 0 12px;max-width:70ch}a{color:#95d679}code,.mono{font-family:var(--mono)}code{background:var(--raise);padding:1px 6px;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--raise);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--go)}.pri{background:var(--go);border-color:var(--go);color:var(--goink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.top{max-width:1240px;margin:auto;padding:28px 24px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
+.top p{color:var(--dim);margin:10px 0 0}
+.figs{display:flex;gap:28px}.figs div{font-size:14px;color:var(--dim)}.figs b{display:block;font:600 30px/1.2 var(--mono);color:var(--ink)}
+nav{max-width:1240px;margin:auto;padding:16px 24px 0;display:flex;gap:4px}
+nav a{padding:12px 18px;color:var(--dim);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
+nav a[aria-current]{color:var(--ink);border-color:var(--go)}
+main{max-width:1240px;margin:auto;padding:28px 24px 56px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.top,nav,main{padding-inline:16px}}
+</style>
+<header>
+  <div class="top">
+    <div><h1>CSA study kit</h1><p>Do the labs in your own developer instance, then test yourself with the quiz. Your ticks and scores stay in this browser.</p></div>
+    <div class="figs"><div><b id="figLabs">0/0</b>labs done</div><div><b id="figQuiz">-</b>best quiz score</div></div>
+  </div>
+  <nav aria-label="Sections"><a href="#labs" id="navLabs">Labs</a><a href="#quiz" id="navQuiz">Quiz</a><a href="#exam" id="navExam">About the exam</a></nav>
+</header>
+
+<style>
+.intro{background:var(--raise);border-radius:8px;padding:16px 20px;margin-bottom:24px}.intro p{margin:0}
+.lab{border-top:1px solid var(--line);padding:22px 0}
+.lab summary{cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;list-style:none}
+.lab summary::-webkit-details-marker{display:none}
+.num{font:600 18px var(--mono);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--raise)}
+.lab.done .num{background:var(--go);color:var(--goink)}
+.lab summary span.small{color:var(--dim);font-size:14px;display:block}
+.prog{font:600 15px var(--mono);color:var(--dim)}
+.body{padding:16px 0 0 58px}
+.steps{list-style:none;padding:0;margin:12px 0}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin-top:3px;accent-color:var(--go)}
+.steps label{cursor:pointer}
+.box{border-left:3px solid var(--go);background:var(--panel);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}.box b{display:block;margin-bottom:4px}
+.box.exam{border-color:#e5b847}
+pre{background:var(--panel);padding:12px 14px;border-radius:6px;overflow-x:auto;font:14px/1.5 var(--mono);margin:8px 0}
+@media(max-width:640px){.body{padding-left:0}}
+</style>
+<section id="labsView" hidden>
+  <div class="intro"><p><b>Before you start:</b> request a free Personal Developer Instance at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and sign in as admin. Menu names can differ slightly between releases. If one isn't where a lab says, type its name in the <b>All</b> menu filter.</p></div>
+  <div id="labList"></div>
+</section>
+
+<style>
+.qbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.qbar button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+.card{background:var(--panel);border-radius:10px;padding:24px;max-width:820px}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:14px;margin-bottom:12px}
+.track{height:6px;background:var(--raise);border-radius:3px;margin-bottom:18px}.track div{height:100%;background:var(--go);border-radius:3px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opts button{text-align:left;font-weight:500;justify-content:flex-start;padding:12px 16px;line-height:1.4}
+.opts button.right{background:#1f3a1a;border-color:var(--go)}.opts button.wrong{background:#43211f;border-color:var(--bad)}
+.why{border-left:3px solid var(--go);padding:4px 0 4px 14px;margin:6px 0 18px}.why.no{border-color:var(--bad)}
+.big{font:600 56px/1 var(--mono);color:var(--go)}
+.topics{list-style:none;padding:0;margin:16px 0}.topics li{display:grid;grid-template-columns:minmax(0,1fr) 140px 60px;gap:12px;align-items:center;padding:6px 0}
+.bar{height:10px;background:var(--raise);border-radius:5px}.bar div{height:100%;background:var(--go);border-radius:5px}
+.missed details{border-top:1px solid var(--line);padding:6px 0}.missed summary{cursor:pointer;padding:8px 0}
+@media(max-width:640px){.card{padding:18px}.topics li{grid-template-columns:minmax(0,1fr) 60px}.topics .bar{display:none}}
+</style>
+<section id="quizView" hidden>
+  <p class="row" style="color:var(--dim)">Choose a topic or take all questions in a random order. Answers are explained as you go.</p>
+  <div class="qbar" id="topicBar" role="group" aria-label="Quiz topic"></div>
+  <div id="quizBox"></div>
+</section>
+
+<section id="examView" hidden>
+  <h2>About the exam</h2>
+  <p style="margin-top:14px">The Certified System Administrator exam checks that you can configure and maintain a ServiceNow instance using its standard tools. Questions are multiple choice, some with more than one correct answer.</p>
+  <p>The topics and their weightings change with each ServiceNow release, so download the current exam blueprint from ServiceNow's certification pages before you book. Match these labs to it and spend more time on the heavier topics.</p>
+  <h3 style="margin-top:22px">A study plan that works</h3>
+  <ol>
+    <li>Take the free System Administration learning path on <a href="https://nowlearning.servicenow.com">Now Learning</a>.</li>
+    <li>Do each lab here in your instance straight after the matching lesson.</li>
+    <li>Take the quiz by topic. Redo any lab for a topic where you score under 80%.</li>
+    <li>Take the full quiz until you score 85% or more on two tries in a row, then add an official practice exam.</li>
+    <li>Sign in to your instance every few days so it isn't reclaimed, and export your update sets as backups.</li>
+  </ol>
+  <p class="small" style="color:var(--dim);font-size:14px">This kit is an independent study aid. It isn't made or endorsed by ServiceNow, and its quiz isn't taken from the real exam.</p>
+</section>
+</main>
+
+<script>
+{
+const KEY = "csa-kit-v1";
+let S = { ticks: {}, best: null };
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.ticks) S = d; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const md = t => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+
+const LABS = [
+  { t: "Find your way around", topic: "Platform navigation", steps: [
+    "Click **All** and type `incident` in the filter. Open **Incident > All**.",
+    "Click the star next to **Incident > All** to add it to your favourites.",
+    "In the list, open the filter (funnel icon). Add **Priority is 1 - Critical**, click **Run** and look at the breadcrumbs above the list.",
+    "Click the first breadcrumb, **All**, to clear the filter.",
+    "Right-click the **Category** column header and choose **Group By Category**.",
+    "Click the gear icon on the list and add the **Assignment group** column. This personalises the list for you only.",
+    "In the navigator filter, type `incident.list` and press Enter, then try `incident.do`."],
+    check: "`incident.list` opens the list straight away and `incident.do` opens a new, empty incident form.",
+    exam: "Personalising a list changes only your view. **Configure > List Layout** changes it for everyone and needs admin rights." },
+  { t: "Users, groups and roles", topic: "Users and security", steps: [
+    "Go to **User Administration > Users** and create a user: User ID `csa.tester`, first name `CSA`, last name `Tester`.",
+    "Go to **User Administration > Groups** and create a group called `CSA Lab Group`.",
+    "In the group's **Roles** tab, click **Edit** and add the `itil` role.",
+    "In the **Group Members** tab, add `csa.tester`.",
+    "Open `csa.tester` and check the **Roles** tab. `itil` shows as inherited from the group.",
+    "From your user menu at the top right, choose **Impersonate user** and pick `CSA Tester`.",
+    "See which menus they can reach, then end impersonation from the same menu."],
+    check: "While impersonating, CSA Tester can open **Incident** but not **User Administration**.",
+    exam: "Best practice is to give roles to **groups**, not to individual users. Users then get roles by joining the group." },
+  { t: "Change a form and add a field", topic: "Tables, fields and forms", steps: [
+    "Open any incident. Click the form's menu (three lines at the top left) and choose **Configure > Form Layout**.",
+    "Under **Create new field**, add a field named `Lab reference` of type **String**, then save.",
+    "Go to **System Definition > Dictionary** and search for `lab`. Note the column name starts with `u_`.",
+    "Back on the incident form, open **Configure > Form Design** and move the new field next to **Category**.",
+    "Create a second form view: in Form Layout, choose **New** under **View name**, call it `Lab`, and add fewer fields."],
+    check: "The incident table now has a `u_lab_reference` field, and you can switch between the Default and Lab views.",
+    exam: "Custom fields made outside a scoped app get the `u_` prefix. Each field is defined by a record in the **Dictionary** (`sys_dictionary`)." },
+  { t: "Tables and how they extend", topic: "Tables, fields and forms", steps: [
+    "Go to **System Definition > Tables** and open **Incident** (`incident`).",
+    "Note its **Extends table** value: **Task**.",
+    "Open the menu on the table record and choose **Show Schema Map** to see Incident, Task and related tables.",
+    "Create a new table: label `Lab Asset`. Leave **Extends table** blank. Tick **Create module** so it appears in the menu.",
+    "Add two columns: `Serial number` (String) and `Owner` (Reference to **User**).",
+    "Create a record in the new table and choose an owner."],
+    check: "Your table `u_lab_asset` has its own menu entry. The Owner field shows a user's name, but stores that user's unique ID (sys_id).",
+    exam: "A child table inherits all fields of its parent. Incident, Problem and Change all extend **Task**. Reference fields store a **sys_id**." },
+  { t: "Make a field mandatory with a UI policy", topic: "Form logic", steps: [
+    "On an incident, open the form menu and choose **Configure > UI Policies**, then **New**.",
+    "Short description: `P1 needs a lab reference`. Condition: **Priority is 1 - Critical**.",
+    "Save, then in the **UI Policy Actions** related list click **New**.",
+    "Field name **Lab reference**, set **Mandatory** to True. Save.",
+    "Open a new incident and set Impact 1 and Urgency 1."],
+    check: "The Lab reference field becomes mandatory as soon as priority changes to 1, before you save.",
+    exam: "UI policies run in the browser, on forms only. To enforce a rule for imports and integrations too, use a **data policy**, which runs on the server." },
+  { t: "A business rule without code", topic: "Introduction to development", steps: [
+    "Go to **System Definition > Business Rules** and click **New**.",
+    "Name `Lab default category`, table **Incident**, tick **Advanced** off.",
+    "When to run: **Before**, tick **Insert**. Condition: **Category is empty**.",
+    "In the **Actions** tab, set **Category** to **Inquiry / Help**. Save.",
+    "Create an incident with no category and save it."],
+    check: "The saved incident has the category Inquiry / Help, set on the server.",
+    exam: "Business rules run on the **server** when records are saved, read or deleted. **Before** rules change the record before it's written, so no extra update is needed." },
+  { t: "Control access with an ACL", topic: "Users and security", steps: [
+    "From your user menu, choose **Elevate role** and tick **security_admin**.",
+    "Go to **System Security > Access Control (ACL)** and click **New**.",
+    "Type **record**, operation **read**, name your **Lab Asset** table with **-- None --** as the field.",
+    "Under **Requires role**, add `itil`. Save.",
+    "Impersonate a user with no roles and open the Lab Asset list."],
+    check: "A user without `itil` can't see Lab Asset records. CSA Tester can, through their group.",
+    exam: "Changing ACLs needs the **security_admin** role, which you must elevate to. A user must pass both the table ACL and the field ACL to see a field." },
+  { t: "Build a catalog item", topic: "Service catalog and automation", steps: [
+    "Go to **Service Catalog > Maintain Items** and click **New**. Or try **Catalog Builder** if your release offers it.",
+    "Name `Lab monitor request`, catalog **Service Catalog**, category **Hardware**.",
+    "Add a variable: type **Select Box**, question `Screen size`, choices `24 inch` and `27 inch`.",
+    "Add a **Single Line Text** variable: `Reason`.",
+    "Attach a fulfilment flow such as **Service Catalog item request**, or leave the default.",
+    "Open the portal at `/sp` on your instance and order the item."],
+    check: "Ordering creates a request (REQ), a requested item (RITM) and, if the flow creates one, a catalog task (SCTASK).",
+    exam: "A catalog request has three levels: **REQ > RITM > SCTASK**. A **record producer** creates a record on another table, such as an incident, instead of a request." },
+  { t: "Automate with Flow Designer", topic: "Service catalog and automation", steps: [
+    "Open **Process Automation > Flow Designer** and create a new flow called `Lab P1 alert`.",
+    "Trigger: **Created** on the **Incident** table, condition **Priority is 1 - Critical**.",
+    "Add action **Update Record**: set **Work notes** to `Raised as P1 by lab flow`.",
+    "Add action **Create Task** on the Task table with the short description `Review P1`.",
+    "Save and **Activate**. Then create a P1 incident.",
+    "Go back to the flow and open **Executions** to see each step's result."],
+    check: "The P1 incident has the work note, and the execution details show every step as completed.",
+    exam: "Flows have one **trigger** (record, schedule or application) and a list of **actions**. Reusable pieces are **subflows** and **actions**." },
+  { t: "Email notifications", topic: "Notifications and knowledge", steps: [
+    "Go to **System Notification > Email > Notifications** and click **New**.",
+    "Name `Lab assigned to me`, table **Incident**.",
+    "**When to send:** Record updated, condition **Assigned to changes**.",
+    "**Who will receive:** tick **Assigned to**.",
+    "**What it will contain:** subject `Incident ${number} assigned to you`. Save.",
+    "Assign an incident to someone, then check **System Logs > Emails**."],
+    check: "An email record appears in the log. Developer instances often don't send email out, but the record still shows the notification fired.",
+    exam: "Every notification has three parts: **when to send**, **who will receive** and **what it will contain**." },
+  { t: "Import data with a transform map", topic: "Data import", steps: [
+    "Copy the sample below into a file called `lab-users.csv`.",
+    "Go to **System Import Sets > Load Data**. Create a new import set table called `Lab users` and upload the file.",
+    "Click **Create transform map**. Target table **User** (`sys_user`).",
+    "Use **Mapping Assist** to match user_id to **User ID**, and the other columns to their fields.",
+    "On the **User ID** mapping, set **Coalesce** to true. Save and click **Transform**.",
+    "Change one email in the file, load it and transform it again."],
+    csv: "user_id,first_name,last_name,email\nlab.amy,Amy,Ng,amy@example.com\nlab.raj,Raj,Patel,raj@example.com\nlab.zoe,Zoe,Hart,zoe@example.com",
+    check: "The second run **updates** the three users instead of creating duplicates, because of coalesce.",
+    exam: "Data lands first in an **import set table**. The **transform map** copies it to the target. **Coalesce** fields decide whether a row updates an existing record or inserts a new one." },
+  { t: "Move work with update sets", topic: "Data import", steps: [
+    "Go to **System Update Sets > Local Update Sets** and click **New**. Name it `Lab changes`.",
+    "Click **Submit and Make Current**.",
+    "Make a change, such as editing your UI policy's short description.",
+    "Open the update set and check **Customer Updates**. Your change is listed.",
+    "Create a user too, then check again. It isn't listed.",
+    "Set the state to **Complete**, then use **Export to XML** to download it."],
+    check: "Configuration changes are captured. Data records such as users and incidents aren't.",
+    exam: "Update sets carry **configuration**, not data. They move between instances by retrieving or importing XML, then previewing and committing." },
+  { t: "Knowledge, reports and dashboards", topic: "Notifications and knowledge", steps: [
+    "Go to **Knowledge > Create New**. Pick a knowledge base and write a short article, then publish it.",
+    "Open the article in the portal at `/sp` to see it as a user would.",
+    "Go to **Reports > Create New**. Source **Incident**, type **Bar**, group by **Category**. Save it.",
+    "Use **Sharing** to share the report with **CSA Lab Group**.",
+    "Add the report to a new dashboard."],
+    check: "Your article appears in portal search, and the report shows on the dashboard.",
+    exam: "**User criteria** control who can read or contribute to a knowledge base. Report sharing decides who can see a report." },
+  { t: "Explore the CMDB", topic: "Tables, fields and forms", steps: [
+    "Go to **Configuration > Servers** (or **Configuration > Base Items**) and open any CI.",
+    "Look at the **Related Items** relationship view at the bottom.",
+    "Open **CI Class Manager** and find where **Linux Server** sits in the class tree.",
+    "Add a relationship between two CIs, such as **Runs on::Runs**."],
+    check: "You can see a CI's class path, for example Configuration Item > Hardware > Computer > Server > Linux Server.",
+    exam: "Configuration items live in `cmdb_ci` and the tables that extend it. Relationships between CIs are stored in `cmdb_rel_ci`." }
+];
+
+/* [topic, question, correct, [wrong answers], explanation] */
+const QS = [
+  ["Platform navigation", "Which table does the Incident table extend?", "Task", ["Problem", "Case", "Configuration Item"], "Incident, Problem and Change all extend Task, so they share fields such as number, state and assignment group."],
+  ["Platform navigation", "What happens when you type incident.list in the navigator filter and press Enter?", "The incident list opens in the content frame", ["A new incident form opens", "The incident table definition opens", "A report of incidents is created"], "table.list opens a list. table.do opens a new form, and table.config opens configuration options."],
+  ["Platform navigation", "A user personalises a list by adding a column with the gear icon. Who sees the change?", "Only that user", ["Everyone with the itil role", "Everyone in the user's groups", "All users of the instance"], "Personalising affects only you. Configure > List Layout changes the default for everyone."],
+  ["Platform navigation", "What do the breadcrumbs above a filtered list show?", "The filter conditions applied to the list", ["The navigation path to the module", "Recently viewed records", "The related lists on the form"], "Each breadcrumb is a condition. Clicking one removes the conditions to its right."],
+  ["Platform navigation", "Where can a user save frequently used modules for quick access?", "Favorites", ["History", "Update sets", "Workspaces"], "Clicking the star next to a module adds it to Favorites."],
+  ["Users and security", "What's the recommended way to give a user the itil role?", "Add the role to a group and add the user to the group", ["Add the role directly to the user", "Add the user to the role's ACL", "Edit the user's dictionary entry"], "Roles given to groups are easier to manage and audit. Members inherit the group's roles."],
+  ["Users and security", "Which role must you elevate to before you can create or change ACLs?", "security_admin", ["admin", "itil_admin", "acl_admin"], "Even admins must elevate to security_admin to edit access controls."],
+  ["Users and security", "A user passes the table-level read ACL but fails the field-level read ACL for a field. What happens?", "They can see the record but not that field", ["They can't see the record at all", "They can see and edit the field", "The ACL is ignored"], "Access to a field needs both the table ACL and the field ACL to pass."],
+  ["Users and security", "What does impersonating a user let an admin do?", "See and use the instance as that user would", ["Change that user's password", "Copy that user's roles to the admin", "Log in as the user without logging out of the admin session"], "Impersonation is for testing what a user can see and do. Actions are logged as the impersonated user."],
+  ["Users and security", "What does a group's manager field do by default?", "Identifies who manages the group, for approvals and notifications", ["Gives the manager the admin role", "Lets the manager edit ACLs", "Makes the manager a member of every subgroup"], "The manager is a reference used by approvals and notifications. It doesn't grant roles."],
+  ["Tables, fields and forms", "A custom field created on the Incident table in the global scope gets which prefix?", "u_", ["x_", "sn_", "c_"], "Global custom tables and fields start with u_. Scoped apps use x_ plus the vendor and app prefix."],
+  ["Tables, fields and forms", "What does a reference field store in the database?", "The sys_id of the referenced record", ["The display value of the referenced record", "The table name and number", "A copy of the whole referenced record"], "It stores the 32-character sys_id, and shows the record's display value on the form."],
+  ["Tables, fields and forms", "What does dot-walking let you do?", "Use fields from a referenced record, such as caller_id.department", ["Move between list pages", "Open a record in a new tab", "Copy fields between tables"], "Dot-walking follows a reference field to reach fields on the record it points to."],
+  ["Tables, fields and forms", "Which table stores the definition of each field?", "sys_dictionary", ["sys_db_object", "sys_choice", "sys_properties"], "sys_dictionary defines fields. sys_db_object defines tables, and sys_choice holds choice list values."],
+  ["Tables, fields and forms", "What does a child table get from the table it extends?", "All of the parent's fields", ["Only the parent's ACLs", "Only the parent's records", "Nothing until fields are copied"], "Extended tables inherit every parent field and add their own."],
+  ["Tables, fields and forms", "Which tool shows how a table relates to the tables it extends and references?", "Schema map", ["Form designer", "Update set preview", "Transform map"], "The schema map draws parent, child and reference relationships."],
+  ["Tables, fields and forms", "What is a form view?", "A named layout of the same form with a different set of fields", ["A copy of the table for testing", "A read-only report", "A list filter saved as a module"], "Views let different groups see different layouts of the same record."],
+  ["Tables, fields and forms", "In which table are relationships between configuration items stored?", "cmdb_rel_ci", ["cmdb_ci", "cmdb_relationships", "task_ci"], "cmdb_ci and its child tables hold CIs. cmdb_rel_ci links them with a relationship type."],
+  ["Form logic", "Where do UI policies run?", "In the browser, on forms", ["On the server for every insert", "Only during imports", "In the database"], "UI policies are client-side. Data policies enforce rules on the server, including for imports and integrations."],
+  ["Form logic", "You need a field to be mandatory even for records created by imports. What should you use?", "A data policy", ["A UI policy", "An onChange client script", "A form view"], "Only server-side enforcement covers imports and web services."],
+  ["Form logic", "Which client script type runs when a particular field's value changes?", "onChange", ["onLoad", "onSubmit", "onCellEdit"], "onChange runs on a field change, onLoad when the form opens, and onSubmit when it's saved."],
+  ["Introduction to development", "When does a before business rule run?", "Before the record is written to the database", ["Before the form loads in the browser", "Before a user logs in", "After the record is saved"], "Changes in a before rule are saved with the record, so no extra update is needed."],
+  ["Introduction to development", "Where do business rules run?", "On the server", ["In the browser", "In the user's email client", "Only in Flow Designer"], "Business rules are server-side logic triggered by database operations."],
+  ["Introduction to development", "What is the main benefit of building in a scoped application?", "Its files and data are isolated and protected from other apps", ["It runs faster than global code", "It doesn't need update sets", "It removes the need for ACLs"], "Scopes separate an application's artifacts and control what other apps can reach."],
+  ["Service catalog and automation", "When a user orders a catalog item, which records are created?", "A request, a requested item and catalog tasks", ["An incident and a change", "A problem and a task", "Only a requested item"], "The structure is REQ > RITM > SCTASK."],
+  ["Service catalog and automation", "What does a record producer do?", "Creates a record on a table, such as an incident, from a catalog form", ["Creates a request and requested item", "Produces a report from catalog data", "Copies catalog items between instances"], "Record producers use the catalog interface to create task or other records directly."],
+  ["Service catalog and automation", "What is a variable set?", "A reusable group of variables shared across catalog items", ["A list of choices for a field", "A set of system properties", "A group of approvers"], "Variable sets let many items share the same questions."],
+  ["Service catalog and automation", "How many triggers can a Flow Designer flow have?", "One", ["Up to three", "Unlimited", "None, flows start manually"], "Each flow has a single trigger, such as a record change, a schedule or an application event."],
+  ["Service catalog and automation", "In Flow Designer, what is a subflow?", "A reusable sequence of actions that other flows can call", ["A flow that runs only on weekends", "A flow attached to a form", "A copy of a flow for testing"], "Subflows take inputs and return outputs, so logic can be reused."],
+  ["Notifications and knowledge", "What are the three main parts of an email notification?", "When to send, who will receive and what it will contain", ["Trigger, approver and attachment", "Table, ACL and role", "Subject, sender and schedule"], "These are the three tabs on the notification form."],
+  ["Notifications and knowledge", "What controls who can read articles in a knowledge base?", "User criteria", ["Update sets", "Transform maps", "Form views"], "User criteria on the knowledge base define who can read and who can contribute."],
+  ["Notifications and knowledge", "A report is shared with a group. Who can see it?", "Members of that group, plus the owner", ["Everyone in the instance", "Only admins", "Only the owner"], "Sharing settings decide visibility: just me, everyone, or chosen groups and users."],
+  ["Data import", "In an import, what is the import set table for?", "It holds the raw data before it's transformed into the target table", ["It stores the transform scripts", "It is the final destination table", "It holds the email log"], "Data is loaded to a staging import set table, then the transform map moves it."],
+  ["Data import", "What does setting coalesce on a field mapping do?", "Matches incoming rows to existing records so they're updated instead of duplicated", ["Merges two columns into one field", "Deletes records not in the import", "Skips rows with empty fields"], "If a row matches on the coalesce field, the existing record is updated. Otherwise a new one is inserted."],
+  ["Data import", "Which of these is captured in an update set by default?", "A new UI policy", ["A new user record", "A new incident", "A knowledge article's text"], "Update sets track configuration. Data such as users and incidents isn't captured by default."],
+  ["Data import", "How do you move a completed update set to another instance?", "Retrieve it or import its XML, then preview and commit it", ["Copy the database tables", "Clone the instance", "Email the update set to an admin"], "Preview finds conflicts before you commit."]
+];
+const TOPICS = [...new Set(QS.map(q => q[0]))];
+
+/* ---------- labs ---------- */
+function labDone(i) { const t = S.ticks[i] || []; return t.length === LABS[i].steps.length; }
+function figs() {
+  document.getElementById("figLabs").textContent = LABS.filter((_, i) => labDone(i)).length + "/" + LABS.length;
+  document.getElementById("figQuiz").textContent = S.best == null ? "-" : S.best + "%";
+}
+function renderLabs(open) {
+  document.getElementById("labList").innerHTML = LABS.map((l, i) => {
+    const t = S.ticks[i] || [], n = t.length;
+    return `<details class="lab${labDone(i) ? " done" : ""}" id="lab-${i}"${open === i ? " open" : ""}>
+    <summary><span class="num">${i + 1}</span><span><h3>${esc(l.t)}</h3><span class="small">${esc(l.topic)}</span></span><span class="prog">${n}/${l.steps.length}</span></summary>
+    <div class="body">
+      <ol class="steps">${l.steps.map((s, j) => `<li><input type="checkbox" id="s-${i}-${j}" data-l="${i}" data-s="${j}"${t.includes(j) ? " checked" : ""}><label for="s-${i}-${j}">${md(s)}</label></li>`).join("")}</ol>
+      ${l.csv ? `<div class="row"><b>Sample file</b><button data-copy="${i}">Copy CSV</button></div><pre>${esc(l.csv)}</pre>` : ""}
+      <div class="box"><b>Check it worked</b>${md(l.check)}</div>
+      <div class="box exam"><b>For the exam</b>${md(l.exam)}</div>
+    </div></details>`;
+  }).join("");
+}
+document.getElementById("labList").addEventListener("change", e => {
+  const c = e.target; if (!c.dataset.l) return;
+  const i = +c.dataset.l, j = +c.dataset.s, t = S.ticks[i] = S.ticks[i] || [];
+  if (c.checked) { if (!t.includes(j)) t.push(j); } else t.splice(t.indexOf(j), 1);
+  save(); figs();
+  const d = document.getElementById("lab-" + i);
+  d.classList.toggle("done", labDone(i));
+  d.querySelector(".prog").textContent = t.length + "/" + LABS[i].steps.length;
+});
+document.getElementById("labList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(LABS[b.dataset.copy].csv); b.textContent = "Copied"; } catch (err) { b.textContent = "Select the text below to copy"; }
+});
+
+/* ---------- quiz ---------- */
+let topic = "All", Q = null;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function newQuiz() {
+  const pool = QS.filter(q => topic === "All" || q[0] === topic);
+  Q = { items: shuffle(pool).map(q => ({ q, opts: shuffle([q[2], ...q[3]]), pick: null })), i: 0 };
+  drawQuiz();
+}
+function topicBar() {
+  document.getElementById("topicBar").innerHTML = ["All", ...TOPICS].map(t => `<button data-t="${esc(t)}" aria-pressed="${t === topic}">${esc(t === "All" ? `All topics (${QS.length})` : t)}</button>`).join("");
+}
+document.getElementById("topicBar").addEventListener("click", e => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  topic = b.dataset.t; topicBar(); newQuiz();
+  document.querySelector(`[data-t="${CSS.escape(topic)}"]`).focus();
+});
+function drawQuiz() {
+  const box = document.getElementById("quizBox"), it = Q.items[Q.i];
+  if (!it) return results();
+  const [tp, text, right, , why] = it.q, answered = it.pick != null, ok = it.pick === right;
+  box.innerHTML = `<div class="card"><div class="meta"><span>Question ${Q.i + 1} of ${Q.items.length}</span><span>${esc(tp)}</span></div>
+    <div class="track"><div style="width:${Q.i / Q.items.length * 100}%"></div></div>
+    <h3 id="qtext">${esc(text)}</h3>
+    <div class="opts" role="group" aria-labelledby="qtext">${it.opts.map((o, k) => `<button data-o="${k}" ${answered ? "disabled" : ""} class="${answered && o === right ? "right" : answered && o === it.pick ? "wrong" : ""}">${esc(o)}</button>`).join("")}</div>
+    ${answered ? `<div class="why${ok ? "" : " no"}" role="status"><b>${ok ? "Correct." : "Not quite. The answer is: " + esc(right) + "."}</b> ${esc(why)}</div><button class="pri" id="next">${Q.i + 1 < Q.items.length ? "Next question" : "See results"}</button>` : ""}
+  </div>`;
+  box.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { it.pick = it.opts[+b.dataset.o]; drawQuiz(); document.getElementById("next").focus(); });
+  const n = document.getElementById("next");
+  if (n) n.onclick = () => { Q.i++; drawQuiz(); (document.querySelector("[data-o]") || document.getElementById("again"))?.focus(); };
+}
+function results() {
+  const items = Q.items, got = items.filter(x => x.pick === x.q[2]).length, pct = Math.round(got / items.length * 100);
+  if (topic === "All") { S.best = Math.max(S.best ?? 0, pct); save(); figs(); }
+  const by = TOPICS.map(t => { const a = items.filter(x => x.q[0] === t); return [t, a.length, a.filter(x => x.pick === x.q[2]).length]; }).filter(x => x[1]);
+  const missed = items.filter(x => x.pick !== x.q[2]);
+  document.getElementById("quizBox").innerHTML = `<div class="card"><div class="row"><span class="big">${pct}%</span><div><h2>${got} of ${items.length} correct</h2><p style="margin:4px 0 0;color:var(--dim)">${pct >= 85 ? "Strong. Keep this up on a second try." : pct >= 70 ? "Close. Redo the labs for your weakest topic." : "Redo the labs for the topics below, then try again."}</p></div></div>
+    ${by.length > 1 ? `<ul class="topics">${by.map(([t, n, g]) => `<li><span>${esc(t)}</span><div class="bar"><div style="width:${g / n * 100}%"></div></div><span class="mono">${g}/${n}</span></li>`).join("")}</ul>` : ""}
+    ${missed.length ? `<div class="missed"><h3 style="margin:18px 0 6px">Questions to review</h3>${missed.map(x => `<details><summary>${esc(x.q[1])}</summary><p><b>Answer:</b> ${esc(x.q[2])}. ${esc(x.q[4])}</p></details>`).join("")}</div>` : ""}
+    <div class="row" style="margin-top:18px"><button class="pri" id="again">Try again</button></div></div>`;
+  document.getElementById("again").onclick = newQuiz;
+}
+
+/* ---------- routing ---------- */
+const VIEWS = { labs: "labsView", quiz: "quizView", exam: "examView" };
+function route() {
+  const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "labs";
+  for (const [k, id] of Object.entries(VIEWS)) {
+    document.getElementById(id).hidden = k !== v;
+    const a = document.getElementById("nav" + k[0].toUpperCase() + k.slice(1));
+    if (k === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (v === "quiz" && !Q) { topicBar(); newQuiz(); }
+}
+addEventListener("hashchange", route);
+renderLabs(0); figs(); route();
+}
+</script>
+</body>
+</html>
